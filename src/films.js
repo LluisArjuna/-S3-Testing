@@ -70,6 +70,10 @@ function hoursToMinutes(array) {
 
 // Exercise 8: Get the best film of a year
 function bestFilmOfYear(array, year) {
+  let result = array.filter(movie => movie.year === year).reduce((best, current) => current.score > best.score ? current : best);
+  if (result.length === 0) return [];
+  console.log("EXERCICE 8 ->", result);
+  return result;
 }
 
 
