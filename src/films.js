@@ -42,6 +42,11 @@ function orderByYear(array) {
 
 // Exercise 6: Calculate the average of the movies in a category
 function moviesAverageByCategory(array, genre) {
+  let movies = array.filter(movie => movie.genre.includes(genre));
+  if (movies.length === 0) return 0;
+  let result = movies.reduce((sum, movie) => sum + movie.score, 0) / movies.length;
+  console.log("EXERCICE 6 ->", result.toFixed(2));
+  return Number(result.toFixed(2));
 }
 
 // Exercise 7: Modify the duration of movies to minutes

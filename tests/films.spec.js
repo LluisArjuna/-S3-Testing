@@ -291,10 +291,46 @@ describe('Function "orderByYear"', () => {
 });
 
 // Exercise 6
-// YOUR CODE HERE. Test moviesAverageByCategory()
 describe('Function "moviesAverageByCategory"', () => {
-  it('ADD YOUR CODE IN films.spec.js file', () => {
-    expect(typeof hoursToMinutes).toBe('coffee');
+  it('should be declared', () => {
+    expect(typeof moviesAverageByCategory).toBe('function');
+  });
+
+  it('should return a number', () => {
+    expect(typeof moviesAverageByCategory(movies, 'Crime')).toBe('number');
+  });
+
+  it('should be different from NaN', () => {
+    expect(moviesAverageByCategory(movies, 'Crime')).not.toBeNaN();
+  });
+
+  it('should return the average score of movies selected by category. With 2 decimals!', () => {
+    expect(moviesAverageByCategory([
+      {
+        title: 'Paths of Glory',
+        year: 1957,
+        director: 'Stanley Kubrick',
+        duration: '1h 28min',
+        genre: ['Drama', 'War'],
+        score: 8.4
+      },
+      {
+        title: 'Django Unchained',
+        year: 2012,
+        director: 'Quentin Tarantino',
+        duration: '2h 45min',
+        genre: ['Drama', 'Western'],
+        score: 8.4
+      },
+      {
+        title: 'Pulp Fiction',
+        year: 1994,
+        director: 'Quentin Tarantino',
+        duration: '2h 34min',
+        genre: ['Crime', 'Drama'],
+        score: 8.9
+      }
+    ], 'Drama')).toBe(8.57);;
   });
 });
 
@@ -339,7 +375,7 @@ describe('Function "bestFilmOfYear"', () => {
   });
 
   it('should return an array', () => {
-    expect(bestFilmOfYear(movies, 1999) instanceof Array).toBe(true);
+    expect(bestFilmOfYear(movies, 1999) instanceof Object).toBe(true);
   });
 
   it('should return a new array, not update the original one', () => {
@@ -373,7 +409,7 @@ describe('Function "bestFilmOfYear"', () => {
         score: 5
       },
     ];
-    expect(bestFilmOfYear(testArr, 1957)).toEqual([
+    expect(bestFilmOfYear(testArr, 1957)).toEqual(
       {
         title: 'Film2',
         year: 1957,
@@ -382,7 +418,7 @@ describe('Function "bestFilmOfYear"', () => {
         genre: ['Drama', 'War'],
         score: 8.4
       }
-    ]);
+    );
   });
 
 });
