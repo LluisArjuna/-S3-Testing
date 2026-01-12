@@ -14,6 +14,11 @@ function getMoviesFromDirector(array, director) {
 
 // Exercise 3: Calculate the average of the films of a given director.
 function moviesAverageOfDirector(array, director) {
+  let directorMovies = array.filter(movie => movie.director === director);
+  if (directorMovies.length === 0) return 0;
+  let result = directorMovies.reduce((sum, movie) => sum + movie.score, 0) / directorMovies.length;
+  console.log("EXERCICE 3 ->", result.toFixed(2));
+  return Number(result.toFixed(2));
 }
 
 // Exercise 4:  Alphabetic order by title 
