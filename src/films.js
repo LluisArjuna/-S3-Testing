@@ -51,6 +51,21 @@ function moviesAverageByCategory(array, genre) {
 
 // Exercise 7: Modify the duration of movies to minutes
 function hoursToMinutes(array) {
+  let result = array.map(movie => {
+    let minutes = 0;
+    if (movie.duration.includes('h')) {
+      minutes += parseInt(movie.duration) * 60;
+    }
+    if (movie.duration.includes('min')) {
+      minutes += parseInt(movie.duration.split(' ').pop());
+    }
+    return {
+      ...movie,
+      duration: minutes
+    };
+  });
+  console.log("EXERCICE 7 ->", result);
+  return result;
 }
 
 // Exercise 8: Get the best film of a year
